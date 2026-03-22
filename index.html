@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watify — Ne Perdez Plus Jamais Un Client Sur WhatsApp</title>
+<meta name="description" content="Watify transforme votre WhatsApp en machine à rendez-vous. +200% de leads convertis. Résultats garantis ou remboursé.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #25D366;
+  --green-dark: #128C7E;
+  --navy: #0A2540;
+  --white: #FFFFFF;
+  --gray-bg: #F5F7FA;
+  --gray-text: #6B7280;
+  --green-glow: rgba(37, 211, 102, 0.12);
+  --green-glow-md: rgba(37, 211, 102, 0.25);
+  --green-glow-strong: rgba(37, 211, 102, 0.4);
+  --red-loss: #EF4444;
+  --red-bg: rgba(239,68,68,0.08);
+  --gold: #F59E0B;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--navy); background: var(--white);
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, h5, h6 { font-family: 'Bricolage Grotesque', sans-serif; }
+
+/* ═══ TOPBAR URGENCE ═══ */
+.topbar {
+  background: var(--navy); color: white; text-align: center;
+  padding: 0.6rem 1rem; font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.topbar span { color: var(--green); }
+.topbar .countdown { color: var(--gold); }
+
+/* ═══ NAVBAR ═══ */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  padding: 0.8rem 2rem;
+  backdrop-filter: blur(20px); background: rgba(255,255,255,0.92);
+  border-bottom: 1px solid rgba(10,37,64,0.05);
+  transition: box-shadow 0.3s;
+}
+.navbar.scrolled { box-shadow: 0 4px 30px rgba(10,37,64,0.07); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.4rem;
+  color: var(--navy); text-decoration: none;
+}
+.logo-icon {
+  width: 36px; height: 36px; background: var(--green);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 12px var(--green-glow-md);
+}
+.logo-icon svg { width: 20px; height: 20px; fill: white; }
+.nav-links { display: flex; gap: 1.8rem; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--gray-text); font-weight: 600;
+  font-size: 0.88rem; transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--navy); }
+.btn-nav {
+  background: var(--green); color: white; padding: 0.65rem 1.4rem;
+  border-radius: 100px; font-weight: 700; font-size: 0.85rem;
+  text-decoration: none; transition: all 0.3s; border: none; cursor: pointer;
+  box-shadow: 0 3px 12px var(--green-glow-md);
+}
+.btn-nav:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+/* ═══ HERO — PAIN POINT DRIVEN ═══ */
+.hero {
+  padding: 5rem 2rem 4rem; position: relative; overflow: hidden;
+  background: linear-gradient(170deg, #FAFBFC 0%, var(--gray-bg) 40%, rgba(37,211,102,0.03) 100%);
+}
+.hero::before {
+  content: ''; position: absolute; top: -300px; right: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, var(--green-glow) 0%, transparent 65%);
+  border-radius: 50%; animation: drift 12s ease-in-out infinite;
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0,0); }
+  50% { transform: translate(-40px, 20px); }
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 4rem; align-items: center;
+  position: relative; z-index: 2;
+}
+
+/* Pain badge */
+.pain-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--red-bg); border: 1px solid rgba(239,68,68,0.15);
+  padding: 0.45rem 1rem; border-radius: 100px; font-size: 0.8rem;
+  font-weight: 700; color: var(--red-loss); margin-bottom: 1.2rem;
+  animation: fadeUp 0.6s ease-out;
+}
+.pain-badge .pulse-dot {
+  width: 8px; height: 8px; background: var(--red-loss); border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.6); }
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 4.8vw, 3.6rem); font-weight: 800;
+  line-height: 1.08; margin-bottom: 1.2rem; letter-spacing: -0.03em;
+  animation: fadeUp 0.7s ease-out 0.1s both;
+}
+.hero h1 .line-through {
+  text-decoration: line-through; text-decoration-color: var(--red-loss);
+  text-decoration-thickness: 3px; opacity: 0.5;
+}
+.hero h1 .green { color: var(--green); }
+.hero-sub {
+  font-size: 1.15rem; color: var(--gray-text); line-height: 1.75;
+  margin-bottom: 1.8rem; max-width: 520px;
+  animation: fadeUp 0.7s ease-out 0.2s both;
+}
+.hero-sub strong { color: var(--navy); font-weight: 700; }
+
+/* Hero proof bar */
+.hero-proof {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;
+  animation: fadeUp 0.7s ease-out 0.25s both;
+}
+.proof-avatars {
+  display: flex;
+}
+.proof-avatars .av {
+  width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid white;
+  margin-left: -10px; display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700; color: white;
+}
+.proof-avatars .av:first-child { margin-left: 0; }
+.proof-avatars .av:nth-child(1) { background: #128C7E; }
+.proof-avatars .av:nth-child(2) { background: #0A2540; }
+.proof-avatars .av:nth-child(3) { background: #25D366; }
+.proof-avatars .av:nth-child(4) { background: #F59E0B; }
+.proof-avatars .av:nth-child(5) { background: var(--gray-text); font-size: 0.6rem; }
+.proof-text { font-size: 0.85rem; color: var(--gray-text); line-height: 1.4; }
+.proof-text strong { color: var(--navy); }
+
+/* CTA group */
+.hero-ctas {
+  display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  animation: fadeUp 0.7s ease-out 0.3s both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--green); color: white; padding: 1rem 2rem;
+  border-radius: 100px; font-weight: 800; font-size: 1rem;
+  text-decoration: none; transition: all 0.3s; border: none; cursor: pointer;
+  box-shadow: 0 4px 20px var(--green-glow-strong);
+  font-family: 'Bricolage Grotesque'; letter-spacing: -0.01em;
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+.btn-primary:hover::after { left: 100%; }
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-3px); box-shadow: 0 8px 30px var(--green-glow-strong); }
+.btn-ghost {
+  font-size: 0.88rem; color: var(--gray-text); font-weight: 600;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.btn-ghost:hover { color: var(--navy); }
+.hero-guarantee {
+  margin-top: 1rem; font-size: 0.8rem; color: var(--gray-text);
+  display: flex; align-items: center; gap: 0.4rem;
+  animation: fadeUp 0.7s ease-out 0.35s both;
+}
+.hero-guarantee svg { width: 16px; height: 16px; fill: var(--green); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ PHONE MOCKUP ═══ */
+.phone-col {
+  display: flex; justify-content: center; position: relative;
+  animation: fadeUp 0.9s ease-out 0.4s both;
+}
+.phone {
+  width: 300px; background: white; border-radius: 32px; overflow: hidden;
+  box-shadow: 0 40px 80px rgba(10,37,64,0.13), 0 0 0 1px rgba(10,37,64,0.06);
+}
+.phone-top {
+  background: linear-gradient(135deg, var(--green-dark), #0e6b5e);
+  padding: 0.9rem 1rem 0.7rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.phone-av {
+  width: 34px; height: 34px; background: rgba(255,255,255,0.18);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+}
+.phone-info .pn { color: white; font-weight: 700; font-size: 0.9rem; }
+.phone-info .ps { color: rgba(255,255,255,0.65); font-size: 0.7rem; }
+.chat-area {
+  padding: 0.8rem; min-height: 340px;
+  background: #ECE5DD url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23d4cfc6' fill-opacity='0.12'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.bub {
+  max-width: 84%; padding: 0.55rem 0.75rem; border-radius: 10px;
+  font-size: 0.78rem; line-height: 1.5; opacity: 0;
+  animation: bubIn 0.4s ease-out forwards;
+}
+.bub-b { background: white; align-self: flex-start; border-bottom-left-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+.bub-u { background: #DCF8C6; align-self: flex-end; border-bottom-right-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+.bub:nth-child(1) { animation-delay: 0.6s; }
+.bub:nth-child(2) { animation-delay: 1.3s; }
+.bub:nth-child(3) { animation-delay: 2s; }
+.bub:nth-child(4) { animation-delay: 2.7s; }
+.bub:nth-child(5) { animation-delay: 3.4s; }
+.bub:nth-child(6) { animation-delay: 4.1s; }
+.bub:nth-child(7) { animation-delay: 4.8s; }
+@keyframes bubIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bub .mini-btns { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.35rem; }
+.bub .mb {
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.25);
+  padding: 0.2rem 0.55rem; border-radius: 100px; font-size: 0.68rem;
+  color: var(--green-dark); font-weight: 700;
+}
+.bub-time { font-size: 0.6rem; color: rgba(0,0,0,0.3); text-align: right; margin-top: 0.15rem; }
+.bub-booked {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: white; text-align: center; padding: 0.7rem 1rem;
+  border-radius: 10px; font-weight: 700; font-size: 0.8rem;
+  align-self: center; max-width: 90%;
+}
+
+/* Floating metrics */
+.float-metric {
+  position: absolute; background: white; border-radius: 14px; padding: 0.7rem 1rem;
+  box-shadow: 0 12px 40px rgba(10,37,64,0.1); white-space: nowrap;
+}
+.float-metric .fm-icon { font-size: 1.1rem; }
+.float-metric .fm-val {
+  font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.1rem;
+}
+.float-metric .fm-lbl { font-size: 0.7rem; color: var(--gray-text); }
+.fm-1 { top: 20%; right: -55px; animation: bob 5s ease-in-out infinite; }
+.fm-2 { bottom: 20%; left: -50px; animation: bob 6s ease-in-out infinite reverse; }
+.fm-1 .fm-val { color: var(--green); }
+.fm-2 .fm-val { color: var(--navy); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ═══ PAIN SECTION ═══ */
+.pain-section {
+  padding: 5rem 2rem; background: var(--navy); color: white;
+  position: relative; overflow: hidden;
+}
+.pain-section::after {
+  content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 40%;
+  background: linear-gradient(135deg, transparent, rgba(37,211,102,0.05));
+}
+.pain-inner {
+  max-width: 1000px; margin: 0 auto; position: relative; z-index: 2;
+}
+.pain-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800;
+  text-align: center; margin-bottom: 3rem; line-height: 1.2;
+}
+.pain-title .red { color: var(--red-loss); }
+.pain-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;
+}
+.pain-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 1.6rem; transition: all 0.3s;
+}
+.pain-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+.pain-card .pc-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+.pain-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+.pain-card p { font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+.pain-card .pc-stat {
+  display: inline-block; margin-top: 0.8rem; font-weight: 800; font-size: 1.5rem;
+  color: var(--red-loss);
+  font-family: 'Bricolage Grotesque';
+}
+
+/* ═══ TRANSFORMATION ═══ */
+.transform-section { padding: 5rem 2rem; background: var(--gray-bg); }
+.transform-inner { max-width: 1100px; margin: 0 auto; }
+.transform-header { text-align: center; margin-bottom: 3.5rem; }
+.section-label {
+  display: inline-block; font-size: 0.78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--green); margin-bottom: 0.6rem;
+}
+.section-title {
+  font-size: clamp(1.9rem, 3.8vw, 2.7rem); font-weight: 800;
+  line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.8rem;
+}
+.section-desc { font-size: 1rem; color: var(--gray-text); line-height: 1.7; max-width: 600px; margin: 0 auto; }
+
+.transform-grid {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 2rem; align-items: start;
+}
+.tf-col { display: flex; flex-direction: column; gap: 1rem; }
+.tf-card {
+  padding: 1.3rem; border-radius: 14px; font-size: 0.9rem; line-height: 1.6;
+  display: flex; align-items: flex-start; gap: 0.8rem;
+}
+.tf-card .tf-icon { font-size: 1.3rem; min-width: 28px; text-align: center; }
+.tf-card strong { display: block; font-weight: 700; margin-bottom: 0.15rem; }
+.tf-card span { color: var(--gray-text); font-size: 0.85rem; }
+.tf-before .tf-card {
+  background: var(--red-bg); border: 1px solid rgba(239,68,68,0.1);
+}
+.tf-after .tf-card {
+  background: var(--green-glow); border: 1px solid rgba(37,211,102,0.15);
+}
+.tf-arrow {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-top: 2rem; gap: 0.5rem;
+}
+.tf-arrow-icon {
+  width: 56px; height: 56px; background: var(--green); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 25px var(--green-glow-strong);
+  font-size: 1.3rem; color: white;
+}
+.tf-label-before {
+  font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.1rem;
+  color: var(--red-loss); text-align: center; margin-bottom: 0.5rem;
+}
+.tf-label-after {
+  font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.1rem;
+  color: var(--green); text-align: center; margin-bottom: 0.5rem;
+}
+
+/* ═══ ROI CALCULATOR ═══ */
+.roi-section { padding: 5rem 2rem; background: white; }
+.roi-inner { max-width: 900px; margin: 0 auto; }
+.roi-box {
+  background: linear-gradient(145deg, var(--navy) 0%, #0e3557 100%);
+  border-radius: 24px; padding: 3rem; color: white; position: relative; overflow: hidden;
+}
+.roi-box::before {
+  content: ''; position: absolute; top: -50%; right: -20%; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(37,211,102,0.12), transparent 70%);
+  border-radius: 50%;
+}
+.roi-box h2 {
+  font-size: 1.8rem; font-weight: 800; margin-bottom: 0.4rem; position: relative;
+}
+.roi-box .roi-sub { color: rgba(255,255,255,0.6); margin-bottom: 2rem; position: relative; }
+.roi-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; position: relative;
+}
+.roi-field label {
+  display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.4rem;
+  color: rgba(255,255,255,0.7);
+}
+.roi-field input {
+  width: 100%; padding: 0.8rem 1rem; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.08);
+  color: white; font-size: 1rem; font-weight: 600; font-family: 'Bricolage Grotesque';
+  transition: border 0.3s;
+}
+.roi-field input:focus { outline: none; border-color: var(--green); }
+.roi-field input::placeholder { color: rgba(255,255,255,0.3); }
+.roi-result {
+  grid-column: 1 / -1; margin-top: 1rem; padding: 1.5rem;
+  background: rgba(37,211,102,0.1); border: 1px solid rgba(37,211,102,0.2);
+  border-radius: 14px; text-align: center; position: relative;
+}
+.roi-result .roi-amount {
+  font-family: 'Bricolage Grotesque'; font-size: 2.5rem; font-weight: 800;
+  color: var(--green); margin-bottom: 0.3rem;
+}
+.roi-result .roi-label { font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+.roi-result .roi-detail { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.5rem; }
+
+/* ═══ SOCIAL PROOF STRIP ═══ */
+.proof-strip {
+  padding: 2.5rem 2rem; background: var(--gray-bg);
+  border-top: 1px solid rgba(10,37,64,0.04);
+  border-bottom: 1px solid rgba(10,37,64,0.04);
+}
+.proof-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  text-align: center;
+}
+.proof-item .pi-num {
+  font-family: 'Bricolage Grotesque'; font-size: 2.2rem; font-weight: 800;
+  color: var(--navy);
+}
+.proof-item .pi-num span { color: var(--green); }
+.proof-item .pi-label { font-size: 0.82rem; color: var(--gray-text); margin-top: 0.2rem; font-weight: 500; }
+
+/* ═══ HOW IT WORKS ═══ */
+.how-section { padding: 5rem 2rem; }
+.how-inner { max-width: 1000px; margin: 0 auto; }
+.steps-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  margin-top: 3rem;
+}
+.step-card { text-align: center; position: relative; }
+.step-card::after {
+  content: '→'; position: absolute; right: -1rem; top: 2rem;
+  font-size: 1.5rem; color: var(--green); font-weight: 800;
+}
+.step-card:last-child::after { display: none; }
+.step-num {
+  width: 52px; height: 52px; margin: 0 auto 1rem;
+  background: var(--green-glow); border: 2px solid var(--green);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.1rem;
+  color: var(--green);
+}
+.step-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+.step-card p { font-size: 0.82rem; color: var(--gray-text); line-height: 1.6; }
+
+/* ═══ CASE STUDY ═══ */
+.case-section { padding: 5rem 2rem; background: var(--gray-bg); }
+.case-inner { max-width: 1000px; margin: 0 auto; }
+.case-card {
+  background: white; border-radius: 24px; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(10,37,64,0.08);
+  display: grid; grid-template-columns: 1fr 1fr;
+}
+.case-left { padding: 2.5rem; }
+.case-tag {
+  display: inline-block; background: var(--green-glow); color: var(--green-dark);
+  padding: 0.3rem 0.8rem; border-radius: 100px; font-size: 0.75rem;
+  font-weight: 700; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.08em;
+}
+.case-left h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.5rem; line-height: 1.25; }
+.case-left .case-desc { font-size: 0.9rem; color: var(--gray-text); line-height: 1.7; margin-bottom: 1.5rem; }
+.case-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.case-metric {
+  background: var(--gray-bg); border-radius: 12px; padding: 1rem;
+}
+.case-metric .cm-val {
+  font-family: 'Bricolage Grotesque'; font-weight: 800; font-size: 1.5rem; color: var(--green);
+}
+.case-metric .cm-lbl { font-size: 0.78rem; color: var(--gray-text); }
+.case-right {
+  background: linear-gradient(135deg, var(--navy), #0e3a5c);
+  padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; color: white;
+}
+.case-quote {
+  font-size: 1.1rem; font-style: italic; line-height: 1.7;
+  margin-bottom: 1.5rem; opacity: 0.9;
+}
+.case-author { display: flex; align-items: center; gap: 0.8rem; }
+.case-av {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); display: flex; align-items: center;
+  justify-content: center; font-weight: 700; font-size: 0.85rem;
+}
+.case-author-name { font-weight: 700; font-size: 0.9rem; }
+.case-author-role { font-size: 0.78rem; opacity: 0.6; }
+
+/* ═══ PRICING ═══ */
+.pricing-section { padding: 5rem 2rem; }
+.pricing-inner { max-width: 1100px; margin: 0 auto; }
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-top: 3rem; align-items: start;
+}
+.price-card {
+  background: white; border: 1px solid rgba(10,37,64,0.07);
+  border-radius: 20px; padding: 2rem; transition: all 0.4s; position: relative;
+}
+.price-card:hover { transform: translateY(-5px); box-shadow: 0 15px 45px rgba(10,37,64,0.1); }
+.price-card.pop {
+  border: 2px solid var(--green); transform: scale(1.03);
+  box-shadow: 0 20px 50px var(--green-glow);
+}
+.price-card.pop:hover { transform: scale(1.03) translateY(-5px); }
+.pop-badge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--green); color: white; padding: 0.3rem 1.1rem;
+  border-radius: 100px; font-size: 0.72rem; font-weight: 800;
+}
+.price-card .pc-name {
+  font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 0.95rem;
+  color: var(--gray-text); margin-bottom: 0.3rem;
+}
+.price-card .pc-price {
+  font-family: 'Bricolage Grotesque'; font-size: 2.5rem; font-weight: 800;
+  color: var(--navy); margin-bottom: 0.15rem;
+}
+.price-card .pc-price small { font-size: 0.85rem; font-weight: 500; color: var(--gray-text); }
+.price-card .pc-for { font-size: 0.82rem; color: var(--gray-text); margin-bottom: 1.2rem; }
+.price-card .pc-roi {
+  background: var(--green-glow); border-radius: 10px; padding: 0.7rem;
+  text-align: center; margin-bottom: 1.2rem; font-size: 0.82rem; font-weight: 700;
+  color: var(--green-dark);
+}
+.pc-features { list-style: none; margin-bottom: 1.5rem; }
+.pc-features li {
+  padding: 0.4rem 0; font-size: 0.85rem; color: var(--navy);
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.pc-features li .check { color: var(--green); font-weight: 800; font-size: 0.8rem; }
+.btn-plan {
+  display: block; width: 100%; text-align: center; padding: 0.85rem;
+  border-radius: 100px; font-weight: 700; font-size: 0.9rem;
+  text-decoration: none; transition: all 0.3s; cursor: pointer; border: none;
+  font-family: 'Bricolage Grotesque';
+}
+.btn-outline {
+  background: transparent; color: var(--navy); border: 2px solid rgba(10,37,64,0.1);
+}
+.btn-outline:hover { border-color: var(--green); color: var(--green-dark); }
+.btn-fill {
+  background: var(--green); color: white; box-shadow: 0 4px 15px var(--green-glow-md);
+}
+.btn-fill:hover { background: var(--green-dark); transform: translateY(-2px); }
+
+.pricing-guarantee {
+  text-align: center; margin-top: 2rem; font-size: 0.85rem; color: var(--gray-text);
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.pricing-guarantee strong { color: var(--navy); }
+
+/* ═══ TESTIMONIALS ═══ */
+.testi-section { padding: 5rem 2rem; background: var(--gray-bg); }
+.testi-inner { max-width: 1100px; margin: 0 auto; }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  margin-top: 3rem;
+}
+.testi-card {
+  background: white; border-radius: 18px; padding: 1.8rem;
+  border: 1px solid rgba(10,37,64,0.05); transition: all 0.3s;
+}
+.testi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(10,37,64,0.08); }
+.testi-card .tc-result {
+  background: var(--green-glow); color: var(--green-dark);
+  padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 800; font-size: 0.82rem;
+  display: inline-block; margin-bottom: 0.8rem;
+  font-family: 'Bricolage Grotesque';
+}
+.testi-card .tc-text { font-size: 0.9rem; color: var(--navy); line-height: 1.7; margin-bottom: 1rem; }
+.testi-card .tc-author { display: flex; align-items: center; gap: 0.7rem; }
+.testi-card .tc-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 0.8rem;
+}
+.testi-card .tc-name { font-weight: 700; font-size: 0.85rem; }
+.testi-card .tc-role { font-size: 0.75rem; color: var(--gray-text); }
+
+/* ═══ OBJECTIONS / FAQ ═══ */
+.faq-section { padding: 5rem 2rem; }
+.faq-inner { max-width: 750px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid rgba(10,37,64,0.07); }
+.faq-q {
+  padding: 1.2rem 0; cursor: pointer; display: flex;
+  justify-content: space-between; align-items: center;
+  font-family: 'Bricolage Grotesque'; font-weight: 700; font-size: 1rem;
+  color: var(--navy); transition: color 0.3s; user-select: none;
+}
+.faq-q:hover { color: var(--green-dark); }
+.faq-q .arr { transition: transform 0.3s; font-size: 1.2rem; color: var(--green); }
+.faq-item.open .faq-q .arr { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s;
+  font-size: 0.88rem; color: var(--gray-text); line-height: 1.7;
+}
+.faq-item.open .faq-a { max-height: 250px; padding-bottom: 1.2rem; }
+
+/* ═══ FINAL CTA ═══ */
+.final-cta {
+  padding: 5rem 2rem;
+  background: linear-gradient(140deg, var(--navy) 0%, #0c2d4a 40%, var(--green-dark) 100%);
+  text-align: center; color: white; position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: ''; position: absolute; bottom: -30%; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(37,211,102,0.12), transparent 70%);
+}
+.final-cta h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+  margin-bottom: 0.8rem; position: relative;
+}
+.final-cta .fc-sub {
+  font-size: 1.05rem; opacity: 0.75; max-width: 550px; margin: 0 auto 1rem;
+  line-height: 1.7; position: relative;
+}
+.final-cta .fc-urgency {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3);
+  padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.82rem;
+  color: var(--gold); font-weight: 700; margin-bottom: 2rem; position: relative;
+}
+.final-cta .btn-primary { font-size: 1.1rem; padding: 1.1rem 2.5rem; position: relative; }
+.final-cta .fc-trust {
+  margin-top: 1.5rem; font-size: 0.8rem; opacity: 0.5; position: relative;
+}
+
+/* ═══ FOOTER ═══ */
+.footer {
+  background: var(--navy); color: rgba(255,255,255,0.5); padding: 3rem 2rem 1.5rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem;
+}
+.footer-brand .logo { color: white; margin-bottom: 0.8rem; }
+.footer-brand p { font-size: 0.82rem; line-height: 1.7; max-width: 260px; }
+.footer h4 {
+  font-family: 'Bricolage Grotesque'; color: white; font-size: 0.82rem;
+  font-weight: 700; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 0.5rem; }
+.footer ul a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; }
+.footer ul a:hover { color: var(--green); }
+.footer-bottom {
+  max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; justify-content: space-between; font-size: 0.78rem;
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal {
+  opacity: 0; transform: translateY(25px);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.vis { opacity: 1; transform: translateY(0); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-sub { margin: 0 auto 1.8rem; }
+  .hero-proof { justify-content: center; }
+  .hero-ctas { justify-content: center; }
+  .hero-guarantee { justify-content: center; }
+  .phone-col { display: none; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .transform-grid { grid-template-columns: 1fr; }
+  .tf-arrow { flex-direction: row; padding: 0; }
+  .steps-row { grid-template-columns: 1fr 1fr; }
+  .step-card::after { display: none; }
+  .case-card { grid-template-columns: 1fr; }
+  .pricing-grid, .testi-grid { grid-template-columns: 1fr; max-width: 450px; margin-left: auto; margin-right: auto; }
+  .price-card.pop { transform: scale(1); }
+  .price-card.pop:hover { transform: translateY(-5px); }
+  .proof-inner { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .float-metric { display: none; }
+  .topbar { font-size: 0.72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR URGENCE -->
+<div class="topbar">
+  ⚡ Offre de lancement : <span>Setup gratuit</span> pour les <span class="countdown">10 prochains clients</span> — Économisez 3 000 MAD
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 0 0 .613.613l4.458-1.495A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.94 9.94 0 0 1-5.39-1.587l-.387-.232-3.448 1.156 1.156-3.448-.232-.387A9.94 9.94 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </div>
+      Watify
+    </a>
+    <div class="nav-links">
+      <a href="#problem">Pourquoi</a>
+      <a href="#results">Résultats</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+      <a href="#cta" class="btn-nav">Voir ma démo →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="pain-badge"><span class="pulse-dot"></span> Vous perdez des leads chaque nuit</div>
+      <h1>
+        Arrêtez de perdre des clients.<br>
+        <span class="line-through">Espérer qu'ils rappellent</span><br>
+        <span class="green">Convertissez-les 24/7.</span>
+      </h1>
+      <p class="hero-sub">
+        Chaque message WhatsApp non répondu = <strong>un client chez votre concurrent.</strong>
+        Watify répond, qualifie et <strong>transforme vos conversations en rendez-vous</strong> — même à 3h du matin.
+      </p>
+      <div class="hero-proof">
+        <div class="proof-avatars">
+          <div class="av">SA</div><div class="av">KM</div><div class="av">LH</div><div class="av">RB</div><div class="av">+38</div>
+        </div>
+        <div class="proof-text"><strong>+42 professionnels</strong> génèrent déjà plus de leads avec Watify</div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-primary">📅 Réserver ma démo gratuite</a>
+        <a href="#results" class="btn-ghost">Voir les résultats ↓</a>
+      </div>
+      <div class="hero-guarantee">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        Résultats garantis en 30 jours ou remboursé
+      </div>
+    </div>
+    <div class="phone-col">
+      <div class="phone">
+        <div class="phone-top">
+          <div class="phone-av">💆‍♀️</div>
+          <div class="phone-info">
+            <div class="pn">Nora — Beauty Clinic</div>
+            <div class="ps">● en ligne — répond en 3s</div>
+          </div>
+        </div>
+        <div class="chat-area">
+          <div class="bub bub-u">Salam, bghit n3ref les prix dyal hydrafacial<div class="bub-time">02:47</div></div>
+          <div class="bub bub-b">Wa alaykom salam ! 😊 L'Hydrafacial est à 600 MAD (45 min). 🔥 Promo -20% ce mois !<div class="bub-time">02:47</div></div>
+          <div class="bub bub-b">Vous souhaitez réserver ?
+            <div class="mini-btns"><span class="mb">✅ Oui, réserver</span><span class="mb">📋 Autres soins</span></div>
+            <div class="bub-time">02:47</div>
+          </div>
+          <div class="bub bub-u">Oui réserver<div class="bub-time">02:48</div></div>
+          <div class="bub bub-b">Voici les créneaux dispo :
+            <div class="mini-btns"><span class="mb">Lun 14h</span><span class="mb">Mar 10h</span><span class="mb">Jeu 16h</span></div>
+            <div class="bub-time">02:48</div>
+          </div>
+          <div class="bub bub-u">Mardi 10h 👍<div class="bub-time">02:48</div></div>
+          <div class="bub bub-booked">✅ RDV confirmé — Mar 10h<br>Hydrafacial · Beauty Clinic</div>
+        </div>
+      </div>
+      <div class="float-metric fm-1">
+        <div class="fm-icon">📈</div>
+        <div class="fm-val">+230%</div>
+        <div class="fm-lbl">de leads convertis</div>
+      </div>
+      <div class="float-metric fm-2">
+        <div class="fm-icon">🕐</div>
+        <div class="fm-val">02:47</div>
+        <div class="fm-lbl">RDV pris à 2h du mat'</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PAIN SECTION ═══ -->
+<section class="pain-section" id="problem">
+  <div class="pain-inner reveal">
+    <h2 class="pain-title">Chaque jour, vous perdez de l'argent<br>sans même le <span class="red">savoir</span></h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pc-icon">🌙</div>
+        <h3>Messages le soir & week-end</h3>
+        <p>60% des messages WhatsApp arrivent en dehors de vos heures d'ouverture. Sans réponse immédiate, le client va voir ailleurs.</p>
+        <div class="pc-stat">60% perdus</div>
+      </div>
+      <div class="pain-card">
+        <div class="pc-icon">⏱️</div>
+        <h3>Temps de réponse trop long</h3>
+        <p>Après 5 minutes sans réponse, la probabilité de conversion chute de 80%. Vos concurrents, eux, répondent en 3 secondes.</p>
+        <div class="pc-stat">-80% conversion</div>
+      </div>
+      <div class="pain-card">
+        <div class="pc-icon">🔁</div>
+        <h3>Leads oubliés, jamais relancés</h3>
+        <p>Les prospects qui hésitent ne reviennent pas tous seuls. Sans relance structurée, vous laissez des milliers de dirhams sur la table.</p>
+        <div class="pc-stat">15K+ MAD/mois</div>
+      </div>
+      <div class="pain-card">
+        <div class="pc-icon">😤</div>
+        <h3>Réceptioniste débordée</h3>
+        <p>Répondre au téléphone, accueillir les clients ET gérer WhatsApp ? Impossible. Les messages s'accumulent, les clients s'impatientent.</p>
+        <div class="pc-stat">3h/jour perdues</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF STRIP ═══ -->
+<div class="proof-strip">
+  <div class="proof-inner">
+    <div class="proof-item"><div class="pi-num">12 400<span>+</span></div><div class="pi-label">Leads qualifiés générés</div></div>
+    <div class="proof-item"><div class="pi-num">4 200<span>+</span></div><div class="pi-label">RDV pris automatiquement</div></div>
+    <div class="proof-item"><div class="pi-num">95<span>%</span></div><div class="pi-label">Taux de satisfaction client</div></div>
+    <div class="proof-item"><div class="pi-num">3<span>x</span></div><div class="pi-label">ROI moyen dès le 1er mois</div></div>
+  </div>
+</div>
+
+<!-- ═══ TRANSFORMATION AVANT/APRÈS ═══ -->
+<section class="transform-section" id="results">
+  <div class="transform-inner">
+    <div class="transform-header reveal">
+      <div class="section-label">Transformation</div>
+      <h2 class="section-title">Ce qui change avec Watify</h2>
+      <p class="section-desc">Vos concurrents continuent de perdre des clients. Vous, vous les convertissez.</p>
+    </div>
+    <div class="transform-grid reveal">
+      <div class="tf-col tf-before">
+        <div class="tf-label-before">❌ Avant Watify</div>
+        <div class="tf-card">
+          <div class="tf-icon">🌙</div>
+          <div><strong>Messages non lus le soir</strong><span>Les clients écrivent après 19h, personne ne répond. Ils trouvent un autre salon.</span></div>
+        </div>
+        <div class="tf-card">
+          <div class="tf-icon">📋</div>
+          <div><strong>Leads non qualifiés</strong><span>Impossible de savoir qui est prêt à réserver et qui pose juste des questions.</span></div>
+        </div>
+        <div class="tf-card">
+          <div class="tf-icon">😰</div>
+          <div><strong>Réceptioniste submergée</strong><span>50 messages/jour à gérer en plus de l'accueil. Les erreurs s'accumulent.</span></div>
+        </div>
+        <div class="tf-card">
+          <div class="tf-icon">📉</div>
+          <div><strong>0 relance = 0 retour</strong><span>Les prospects qui hésitent disparaissent à jamais. Aucun suivi automatique.</span></div>
+        </div>
+      </div>
+      <div class="tf-arrow">
+        <div class="tf-arrow-icon">→</div>
+      </div>
+      <div class="tf-col tf-after">
+        <div class="tf-label-after">✅ Avec Watify</div>
+        <div class="tf-card">
+          <div class="tf-icon">⚡</div>
+          <div><strong>Réponse en 3 secondes, 24/7</strong><span>Chaque message reçoit une réponse instantanée, même à 3h du matin.</span></div>
+        </div>
+        <div class="tf-card">
+          <div class="tf-icon">🎯</div>
+          <div><strong>Leads qualifiés & scorés</strong><span>Watify identifie les clients chauds et les oriente directement vers la réservation.</span></div>
+        </div>
+        <div class="tf-card">
+          <div class="tf-icon">😌</div>
+          <div><strong>Équipe libérée</strong><span>Votre staff se concentre sur les clients en salon. WhatsApp tourne tout seul.</span></div>
+        </div>
+        <div class="tf-card">
+          <div class="tf-icon">🔄</div>
+          <div><strong>Relance intelligente</strong><span>Les leads tièdes sont relancés automatiquement avec des messages personnalisés.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ROI CALCULATOR ═══ -->
+<section class="roi-section">
+  <div class="roi-inner reveal">
+    <div class="roi-box">
+      <h2>💰 Calculez vos leads perdus</h2>
+      <p class="roi-sub">Combien de chiffre d'affaires vous échappez chaque mois ?</p>
+      <div class="roi-form">
+        <div class="roi-field">
+          <label>Messages WhatsApp / jour</label>
+          <input type="number" id="roi-msgs" value="20" min="1" oninput="calcROI()">
+        </div>
+        <div class="roi-field">
+          <label>Panier moyen (MAD)</label>
+          <input type="number" id="roi-basket" value="500" min="50" oninput="calcROI()">
+        </div>
+        <div class="roi-field">
+          <label>% de messages non répondus</label>
+          <input type="number" id="roi-lost" value="40" min="0" max="100" oninput="calcROI()">
+        </div>
+        <div class="roi-field">
+          <label>Taux de conversion estimé (%)</label>
+          <input type="number" id="roi-conv" value="25" min="1" max="100" oninput="calcROI()">
+        </div>
+        <div class="roi-result">
+          <div class="roi-label">Vous perdez environ chaque mois :</div>
+          <div class="roi-amount" id="roi-display">30 000 MAD</div>
+          <div class="roi-detail" id="roi-detail">Soit ~60 clients perdus/mois que Watify peut récupérer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CASE STUDY ═══ -->
+<section class="case-section">
+  <div class="case-inner">
+    <div class="transform-header reveal">
+      <div class="section-label">Étude de cas</div>
+      <h2 class="section-title">Comment Beauty Clinic a multiplié ses RDV par 3</h2>
+    </div>
+    <div class="case-card reveal">
+      <div class="case-left">
+        <div class="case-tag">Résultat en 30 jours</div>
+        <h3>De 15 à 47 rendez-vous par semaine</h3>
+        <p class="case-desc">Beauty Clinic perdait 60% de ses leads le soir et le week-end. En 30 jours avec Watify, leur assistant WhatsApp a converti automatiquement les demandes en rendez-vous — sans aucun effort supplémentaire de l'équipe.</p>
+        <div class="case-metrics">
+          <div class="case-metric"><div class="cm-val">+213%</div><div class="cm-lbl">RDV / semaine</div></div>
+          <div class="case-metric"><div class="cm-val">3s</div><div class="cm-lbl">Temps de réponse</div></div>
+          <div class="case-metric"><div class="cm-val">89%</div><div class="cm-lbl">Leads qualifiés</div></div>
+          <div class="case-metric"><div class="cm-val">45K MAD</div><div class="cm-lbl">CA additionnel / mois</div></div>
+        </div>
+      </div>
+      <div class="case-right">
+        <div class="case-quote">"Je dormais et le matin j'avais 4 nouveaux rendez-vous confirmés. En un mois, Watify a généré plus de CA que ma campagne Instagram de l'année."</div>
+        <div class="case-author">
+          <div class="case-av">SA</div>
+          <div>
+            <div class="case-author-name">Sarah A.</div>
+            <div class="case-author-role">Gérante, Beauty Clinic — Casablanca</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="how-section">
+  <div class="how-inner">
+    <div class="transform-header reveal">
+      <div class="section-label">Mise en place</div>
+      <h2 class="section-title">Opérationnel en quelques jours</h2>
+      <p class="section-desc">On fait tout. Vous, vous récoltez les leads.</p>
+    </div>
+    <div class="steps-row reveal">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Appel stratégique</h3>
+        <p>On analyse votre business, vos services et votre clientèle cible en 30 min.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Configuration</h3>
+        <p>On configure votre assistant sur-mesure et on le connecte à votre WhatsApp.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Tests & Validation</h3>
+        <p>Vous testez, on ajuste. Rien ne part en production sans votre validation.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h3>Les leads arrivent</h3>
+        <p>Votre WhatsApp convertit 24/7. Vous recevez les RDV et les rapports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-inner">
+    <div class="transform-header reveal">
+      <div class="section-label">Investissement</div>
+      <h2 class="section-title">Combien coûte un client perdu ?</h2>
+      <p class="section-desc">Moins cher qu'une réceptionniste. Plus efficace qu'une campagne pub.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="pc-name">Starter</div>
+        <div class="pc-price">1 500 <small>MAD/mois</small></div>
+        <div class="pc-for">Pour les indépendants & petits salons</div>
+        <div class="pc-roi">≈ 3 RDV suffisent pour rentabiliser</div>
+        <ul class="pc-features">
+          <li><span class="check">✓</span> Réponse automatique 24/7</li>
+          <li><span class="check">✓</span> Jusqu'à 200 conversations/mois</li>
+          <li><span class="check">✓</span> Prise de RDV automatique</li>
+          <li><span class="check">✓</span> CRM intégré (Google Sheets)</li>
+          <li><span class="check">✓</span> Support email</li>
+        </ul>
+        <button class="btn-plan btn-outline" onclick="location.href='#cta'">Commencer →</button>
+      </div>
+      <div class="price-card pop reveal">
+        <div class="pop-badge">⭐ Le + rentable</div>
+        <div class="pc-name">Business</div>
+        <div class="pc-price">3 000 <small>MAD/mois</small></div>
+        <div class="pc-for">Pour les salons & cliniques ambitieux</div>
+        <div class="pc-roi">ROI moyen : +45 000 MAD/mois de CA</div>
+        <ul class="pc-features">
+          <li><span class="check">✓</span> Tout du Starter +</li>
+          <li><span class="check">✓</span> Conversations illimitées</li>
+          <li><span class="check">✓</span> Relance automatique des leads</li>
+          <li><span class="check">✓</span> Rapports hebdomadaires</li>
+          <li><span class="check">✓</span> Détection clients VIP</li>
+          <li><span class="check">✓</span> Trilingue (FR/AR/Darija)</li>
+          <li><span class="check">✓</span> Support WhatsApp prioritaire</li>
+        </ul>
+        <button class="btn-plan btn-fill" onclick="location.href='#cta'">Choisir Business →</button>
+      </div>
+      <div class="price-card reveal">
+        <div class="pc-name">Premium</div>
+        <div class="pc-price">5 500 <small>MAD/mois</small></div>
+        <div class="pc-for">Multi-centres & franchises</div>
+        <div class="pc-roi">Solution clé en main complète</div>
+        <ul class="pc-features">
+          <li><span class="check">✓</span> Tout du Business +</li>
+          <li><span class="check">✓</span> Multi-numéros WhatsApp</li>
+          <li><span class="check">✓</span> Dashboard personnalisé</li>
+          <li><span class="check">✓</span> Account manager dédié</li>
+          <li><span class="check">✓</span> Ajustements illimités</li>
+          <li><span class="check">✓</span> Intégration CRM avancée</li>
+        </ul>
+        <button class="btn-plan btn-outline" onclick="location.href='#cta'">Nous contacter →</button>
+      </div>
+    </div>
+    <div class="pricing-guarantee reveal">
+      🛡️ <strong>Garantie 30 jours :</strong> Si vous ne voyez pas de résultats, on vous rembourse intégralement. Zéro risque.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testi-section">
+  <div class="testi-inner">
+    <div class="transform-header reveal">
+      <div class="section-label">Résultats clients</div>
+      <h2 class="section-title">Ils génèrent plus de leads avec Watify</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="tc-result">+47 RDV/semaine</div>
+        <div class="tc-text">"Mes clientes réservent même à minuit. Le bot parle darija comme une vraie Casablancaise, elles adorent."</div>
+        <div class="tc-author">
+          <div class="tc-av">SA</div>
+          <div><div class="tc-name">Sarah A.</div><div class="tc-role">Beauty Clinic, Casablanca</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="tc-result">ROI x5 en 2 mois</div>
+        <div class="tc-text">"Je payais 8 000 MAD/mois en pub Instagram avec 0 suivi. Watify me coûte 3x moins et convertit 5x plus."</div>
+        <div class="tc-author">
+          <div class="tc-av">KM</div>
+          <div><div class="tc-name">Karim M.</div><div class="tc-role">LaserPro, Rabat</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="tc-result">3h/jour gagnées</div>
+        <div class="tc-text">"Ma réceptionniste passait 3h sur WhatsApp. Maintenant elle se concentre sur l'accueil et les soins."</div>
+        <div class="tc-author">
+          <div class="tc-av">LH</div>
+          <div><div class="tc-name">Lamia H.</div><div class="tc-role">ZenSpa, Marrakech</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ / OBJECTIONS ═══ -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="transform-header reveal">
+      <div class="section-label">Questions</div>
+      <h2 class="section-title">Vos objections, nos réponses</h2>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        "Mes clients vont savoir que c'est un robot ?"
+        <span class="arr">+</span>
+      </div>
+      <div class="faq-a">Non. Le bot est configuré avec votre ton, votre vocabulaire et même le darija si nécessaire. 9 clients sur 10 pensent parler à une vraie personne. Et si un client demande à parler à un humain, vous êtes notifié immédiatement.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        "Je n'ai pas de compétences techniques"
+        <span class="arr">+</span>
+      </div>
+      <div class="faq-a">Parfait, nous non plus on ne vous en demande pas. On s'occupe de 100% de l'installation et configuration. Vous n'avez qu'à nous donner vos services, vos horaires et vos prix — le reste c'est nous.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        "Combien de temps pour la mise en place ?"
+        <span class="arr">+</span>
+      </div>
+      <div class="faq-a">Entre 72h et 5 jours selon la complexité de votre activité. On gère tout : configuration, personnalisation, tests en conditions réelles et lancement. Vous validez avant que ça parte en production.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        "C'est trop cher pour mon salon"
+        <span class="arr">+</span>
+      </div>
+      <div class="faq-a">Faites le calcul : à 500 MAD de panier moyen, il suffit de 3 rendez-vous supplémentaires par mois pour rentabiliser le Starter. Nos clients en génèrent 15 à 30 de plus. C'est pas un coût, c'est un investissement avec un ROI mesurable.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        "Et si je veux reprendre la conversation ?"
+        <span class="arr">+</span>
+      </div>
+      <div class="faq-a">Vous recevez une notification WhatsApp dès qu'un lead est très chaud ou qu'il demande explicitement un humain. Vous reprenez la main en 1 seconde, sans que le client ne remarque rien.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+        "Et si ça ne marche pas ?"
+        <span class="arr">+</span>
+      </div>
+      <div class="faq-a">Garantie 30 jours satisfait ou remboursé. Si vous ne voyez pas de résultats concrets (plus de RDV, meilleur temps de réponse), on vous rembourse intégralement. On prend le risque à votre place.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final-cta" id="cta">
+  <div class="fc-urgency">⚡ Offre limitée : Setup gratuit pour les 10 prochains clients</div>
+  <h2>Combien de leads allez-vous<br>encore perdre ce soir ?</h2>
+  <p class="fc-sub">Pendant que vous lisez ceci, vos concurrents convertissent déjà. Réservez votre démo gratuite et voyez combien de CA vous pouvez récupérer.</p>
+  <a href="https://wa.me/212600000000?text=Bonjour%20!%20Je%20veux%20ma%20démo%20gratuite%20Watify" class="btn-primary" target="_blank">💬 Réserver ma démo gratuite sur WhatsApp</a>
+  <div class="fc-trust">🔒 Sans engagement · Démo gratuite · Résultats garantis 30 jours</div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 0 0 .613.613l4.458-1.495A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.94 9.94 0 0 1-5.39-1.587l-.387-.232-3.448 1.156 1.156-3.448-.232-.387A9.94 9.94 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" fill="white"/></svg>
+        </div>
+        Watify
+      </a>
+      <p>Transformez votre WhatsApp en machine à leads et rendez-vous. Conçu pour les professionnels au Maroc et en Afrique.</p>
+    </div>
+    <div>
+      <h4>Produit</h4>
+      <ul>
+        <li><a href="#problem">Pourquoi Watify</a></li>
+        <li><a href="#results">Résultats</a></li>
+        <li><a href="#pricing">Tarifs</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ressources</h4>
+      <ul>
+        <li><a href="#">Études de cas</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Calculateur ROI</a></li>
+        <li><a href="#">Guide WhatsApp Business</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#"><span class="__cf_email__" data-cfemail="7f1c10110b1e1c0b3f081e0b16190651121e">[email&#160;protected]</span></a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Watify. Tous droits réservés.</span>
+    <span><a href="#">Politique de confidentialité</a> · <a href="#">CGU</a></span>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('vis');
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => obs.observe(el));
+
+// ROI Calculator
+function calcROI() {
+  const msgs = parseInt(document.getElementById('roi-msgs').value) || 0;
+  const basket = parseInt(document.getElementById('roi-basket').value) || 0;
+  const lost = parseInt(document.getElementById('roi-lost').value) || 0;
+  const conv = parseInt(document.getElementById('roi-conv').value) || 0;
+
+  const dailyLost = Math.round(msgs * (lost / 100));
+  const dailyMissedClients = Math.round(dailyLost * (conv / 100));
+  const monthlyLoss = dailyMissedClients * basket * 30;
+  const monthlyClients = dailyMissedClients * 30;
+
+  document.getElementById('roi-display').textContent =
+    monthlyLoss.toLocaleStri
