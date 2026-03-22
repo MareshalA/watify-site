@@ -1176,26 +1176,44 @@ h1, h2, h3, h4, h5, h6 { font-family: 'Bricolage Grotesque', sans-serif; }
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+<script>
 // Navbar scroll
 const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
+window.addEventListener('scroll', function() {
   navbar.classList.toggle('scrolled', window.scrollY > 30);
 });
 
-// Content is visible by default — no observer needed
-
 // ROI Calculator
 function calcROI() {
-  const msgs = parseInt(document.getElementById('roi-msgs').value) || 0;
-  const basket = parseInt(document.getElementById('roi-basket').value) || 0;
-  const lost = parseInt(document.getElementById('roi-lost').value) || 0;
-  const conv = parseInt(document.getElementById('roi-conv').value) || 0;
+  var msgs = parseInt(document.getElementById('roi-msgs').value) || 0;
+  var basket = parseInt(document.getElementById('roi-basket').value) || 0;
+  var lost = parseInt(document.getElementById('roi-lost').value) || 0;
+  var conv = parseInt(document.getElementById('roi-conv').value) || 0;
 
-  const dailyLost = Math.round(msgs * (lost / 100));
-  const dailyMissedClients = Math.round(dailyLost * (conv / 100));
-  const monthlyLoss = dailyMissedClients * basket * 30;
-  const monthlyClients = dailyMissedClients * 30;
+  var dailyLost = Math.round(msgs * (lost / 100));
+  var dailyMissedClients = Math.round(dailyLost * (conv / 100));
+  var monthlyLoss = dailyMissedClients * basket * 30;
+  var monthlyClients = dailyMissedClients * 30;
 
-  document.getElementById('roi-display').textContent =
-    monthlyLoss.toLocaleStri
+  document.getElementById('roi-display').textContent = monthlyLoss.toLocaleString('fr-FR') + ' MAD';
+  document.getElementById('roi-detail').textContent = 'Soit ~' + monthlyClients + ' clients perdus/mois que Watify peut récupérer';
+}
+
+// Run on page load
+calcROI();
+
+// Also bind with addEventListener as backup
+document.getElementById('roi-msgs').addEventListener('input', calcROI);
+document.getElementById('roi-basket').addEventListener('input', calcROI);
+document.getElementById('roi-lost').addEventListener('input', calcROI);
+document.getElementById('roi-conv').addEventListener('input', calcROI);
+
+// FAQ toggle
+document.querySelectorAll('.faq-q').forEach(function(q) {
+  q.addEventListener('click', function() {
+    this.parentElement.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
